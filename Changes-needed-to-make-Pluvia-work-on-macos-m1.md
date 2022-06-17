@@ -9,10 +9,15 @@ Pluvia is a free open source game based on open source libraries. There is no co
 # What changes where needed to make libgdx work?
 1. start pluvia with following parameter: -XstartOnFirstThread
 2. default SpriteBatch shaders are not compatible with macos. Need to define new shaders to use.  
-batch2D = new CustomizedSpriteBatch(1000, ShaderCompatibilityHelper.mustUse32CShader() ? GL32CMacIssueHandler.createSpriteBatchShader() : null);  
+`batch2D = new CustomizedSpriteBatch(1000, ShaderCompatibilityHelper.mustUse32CShader() ? GL32CMacIssueHandler.createSpriteBatchShader() : null);`  
 Code has been taken from https://github.com/eskalon/pancake
 
 # What changes where needed to make gdx-gltf work?
-1. SceneSkybox
+1. ensure all shaders use shader version 150  
+	`if (Context.getOeratingSystemType() == OperatingSystem.osx) {`  
+		`ShaderProgram.prependVertexCode = "#version 150\n#define GLSL3\n";`  
+		`ShaderProgram.prependFragmentCode = "#version 150\n#define GLSL3\n";`  
+	`}`  
+2. SceneSkybox
 
 # What changes where needed to make gdx-vfx work?

@@ -13,19 +13,23 @@ Pluvia is a free open source game based on open source libraries. There is no co
 Code has been taken from https://github.com/eskalon/pancake
 
 # What changes where needed to make gdx-gltf work?
+
 1. ensure all shaders use shader version 150  
 	`if (Context.getOeratingSystemType() == OperatingSystem.osx) {`  
 		`ShaderProgram.prependVertexCode = "#version 150\n#define GLSL3\n";`  
 		`ShaderProgram.prependFragmentCode = "#version 150\n#define GLSL3\n";`  
 	`}`  
-2. fix depth.vs.glsl  
+
+2. overwrite createPrefixBase of the PBRShaderProvider, as it tries to define shader version 130
+
+3. fix depth.vs.glsl  
 had to add following to the beginning
 `#ifdef GLSL3`  
 `#define attribute in`  
 `#define varying out`  
 `#endif`  
 
-3. fix depth.fs.glsl  
+4. fix depth.fs.glsl  
 had to add following at line 12  
 `ifdef GLSL3`  
 `#define varying in`  
@@ -35,14 +39,14 @@ had to add following at line 12
 `#endif`  
 had to replace `gl_FragColor` with `out_FragColor`
 
-4. fix skybox.vs.glsl  
+5. fix skybox.vs.glsl  
 had to add following to the beginning  
 `#ifdef GLSL3`  
 `#define attribute in`  
 `#define varying out`  
 `#endif`  
 
-5. fix skybox.fs.glsl  
+6. fix skybox.fs.glsl  
 had to add following at line 12  
 `ifdef GLSL3`  
 `#define varying in`  

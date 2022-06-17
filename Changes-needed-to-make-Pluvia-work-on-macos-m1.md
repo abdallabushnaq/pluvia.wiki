@@ -18,6 +18,33 @@ Code has been taken from https://github.com/eskalon/pancake
 		`ShaderProgram.prependVertexCode = "#version 150\n#define GLSL3\n";`  
 		`ShaderProgram.prependFragmentCode = "#version 150\n#define GLSL3\n";`  
 	`}`  
-2. SceneSkybox
+2. fix depth.vs.glsl  
+had to add following to the beginning
+`#ifdef GL_ES`  
+`#define LOWP lowp`  
+`#define MED mediump`  
+`#define HIGH highp`  
+`precision highp float;`  
+`#else`  
+`#define MED`  
+`#define LOWP`  
+`#define HIGH`  
+`#endif`  
+`#ifdef GLSL3`  
+`#define attribute in`  
+`#define varying out`  
+`#endif`  
+
+3. fix depth.fs.glsl  
+had to add following at line 12  
+`ifdef GLSL3`  
+`#define varying in`  
+`out vec4 out_FragColor;`  
+`#else`  
+`#define out_FragColor gl_FragColor`  
+`#endif`  
+4. fix SceneSkybox
+tbd
 
 # What changes where needed to make gdx-vfx work?
+tbd

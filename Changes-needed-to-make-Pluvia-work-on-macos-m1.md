@@ -33,7 +33,7 @@ had to add following at line 12
 `#else`  
 `#define out_FragColor gl_FragColor`  
 `#endif`  
-4. fix SceneSkybox
+4. fix SceneSkybox  
 tbd
 
 # What changes where needed to make gdx-vfx work?

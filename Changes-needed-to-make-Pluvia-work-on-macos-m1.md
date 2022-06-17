@@ -33,8 +33,25 @@ had to add following at line 12
 `#else`  
 `#define out_FragColor gl_FragColor`  
 `#endif`  
-4. fix SceneSkybox  
-tbd
+had to replace `gl_FragColor` with `out_FragColor`
+
+4. fix skybox.vs.glsl  
+had to add following to the beginning  
+`#ifdef GLSL3`  
+`#define attribute in`  
+`#define varying out`  
+`#endif`  
+
+5. fix skybox.fs.glsl  
+had to add following at line 12  
+`ifdef GLSL3`  
+`#define varying in`  
+`out vec4 out_FragColor;`  
+`#else`  
+`#define out_FragColor gl_FragColor`  
+`#endif`  
+had to replace `gl_FragColor` with `out_FragColor`
+
 
 # What changes where needed to make gdx-vfx work?
 tbd

@@ -3,9 +3,9 @@ This page describes what was needed to make pluvia work on macos with M1 chip. T
 Pluvia is a free open source game based on open source libraries. There is no commercial targets to meet. I am targeting iOS and iPadOS in the future to learn how to release for these platforms. Macos is a kind of first step into that direction.
 
 # What changes where needed to make libgdx work?
-
+1. start pluvia with following parameter: -XstartOnFirstThread
 
 # What changes where needed to make gdx-gltf work?
-
+1. SceneSkybox
 
 # What changes where needed to make gdx-vfx work?

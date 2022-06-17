@@ -4,6 +4,7 @@ Pluvia is a free open source game based on open source libraries. There is no co
 
 # What changes where needed to make libgdx work?
 1. start pluvia with following parameter: -XstartOnFirstThread
+1. SpriteBatch shader not compatible with macos.
 
 # What changes where needed to make gdx-gltf work?
 1. SceneSkybox
